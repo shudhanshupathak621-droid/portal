@@ -4,8 +4,8 @@
 window.APP_CONFIG = {
   API_BASE_URL: (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
     ? 'http://localhost:5000/api'
-    : 'https://YOUR-BACKEND-URL.up.railway.app/api',
+    : 'https://usecur-backend.onrender.com/api',
   SOCKET_URL: (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
     ? 'http://localhost:5000'
-    : 'https://YOUR-BACKEND-URL.up.railway.app'
+    : 'https://usecur-backend.onrender.com'
 };
