@@ -1,0 +1,124 @@
+:root {
+  --iop-primary: #2451B8;
+  --iop-primary-dark: #16357F;
+  --iop-accent: #F2A93B;
+  --iop-bg: #F4F6FB;
+  --iop-card-bg: #FFFFFF;
+  --iop-text: #1B2430;
+  --iop-muted: #6B7686;
+  --iop-border: #E4E8F0;
+  --iop-sidebar-bg: #16357F;
+  --iop-sidebar-text: #D9E2F5;
+  --iop-sidebar-active: #2451B8;
+}
+
+[data-theme="dark"] {
+  --iop-bg: #10141C;
+  --iop-card-bg: #1B2130;
+  --iop-text: #E8ECF4;
+  --iop-muted: #93A0B4;
+  --iop-border: #2A3245;
+  --iop-sidebar-bg: #0B0E15;
+  --iop-sidebar-text: #C7D2E8;
+  --iop-sidebar-active: #2451B8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--iop-bg);
+  color: var(--iop-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  transition: background .2s ease, color .2s ease;
+}
+
+/* ---------- Layout ---------- */
+.iop-shell { display: flex; min-height: 100vh; }
+
+.iop-sidebar {
+  width: 250px;
+  background: var(--iop-sidebar-bg);
+  color: var(--iop-sidebar-text);
+  flex-shrink: 0;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+}
+.iop-sidebar .brand {
+  padding: 1.25rem 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.iop-sidebar .nav-link {
+  color: var(--iop-sidebar-text);
+  padding: .7rem 1.25rem;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .93rem;
+}
+.iop-sidebar .nav-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+.iop-sidebar .nav-link.active { background: var(--iop-sidebar-active); color: #fff; font-weight: 600; }
+
+.iop-main { flex: 1; min-width: 0; }
+
+.iop-topbar {
+  background: var(--iop-card-bg);
+  border-bottom: 1px solid var(--iop-border);
+  padding: .75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.iop-content { padding: 1.5rem; }
+
+/* ---------- Cards ---------- */
+.iop-card {
+  background: var(--iop-card-bg);
+  border: 1px solid var(--iop-border);
+  border-radius: .75rem;
+  padding: 1.1rem 1.25rem;
+}
+.iop-stat-card { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.iop-stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.iop-stat-card .label { color: var(--iop-muted); font-size: .82rem; }
+.iop-stat-card .value { font-size: 1.6rem; font-weight: 700; }
+
+/* ---------- Status badges ---------- */
+.badge-status { font-weight: 600; padding: .35em .65em; border-radius: 999px; font-size: .75rem; }
+.status-pending, .status-Pending { background: #FFF1CC; color: #8A6100; }
+.status-on-it, .status-\32 { background: #E1EBFF; color: #2451B8; }
+.status-ongoing, .status-Ongoing { background: #E1EBFF; color: #2451B8; }
+.status-quotation-sent, .status-Quotation-Sent { background: #E4D9FB; color: #5A2FB0; }
+.status-rejected, .status-Rejected { background: #FBE1E1; color: #B02A2A; }
+.status-completed, .status-Completed, .status-Settled, .status-Approved { background: #DCF5E3; color: #1E8A47; }
+.status-initiated, .status-Initiated { background: #E1EBFF; color: #2451B8; }
+.status-under-process, .status-Under-Process { background: #FFEBCF; color: #A65E00; }
+.status-survey-scheduled, .status-Survey-Scheduled { background: #E4D9FB; color: #5A2FB0; }
+
+/* ---------- Tables ---------- */
+.table-iop thead { background: var(--iop-bg); }
+.table-iop td, .table-iop th { vertical-align: middle; border-color: var(--iop-border); color: var(--iop-text); }
+.table-iop tbody tr:hover { background: rgba(36,81,184,0.04); }
+
+/* ---------- Misc ---------- */
+.iop-notif-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #E4483B;
+  position: absolute; top: 6px; right: 6px;
+}
+.iop-file-preview-frame { width: 100%; height: 70vh; border: 1px solid var(--iop-border); border-radius: .5rem; }
+.cursor-pointer { cursor: pointer; }
+.iop-toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 2000; }
+
+@media (max-width: 900px) {
+  .iop-sidebar { position: fixed; left: -260px; height: 100%; z-index: 40; transition: left .2s; }
+  .iop-sidebar.open { left: 0; }
+}

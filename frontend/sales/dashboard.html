@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotations - Sales | USecur</title>
+<link rel="icon" type="image/png" href="../assets/usecur-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="iop-shell">
+  <div id="iop-sidebar-container"></div>
+  <div class="iop-main">
+    <div id="iop-topbar-container"></div>
+    <div class="iop-content">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">Quotation Requests</h4>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newQuotationModal">
+          <i class="bi bi-plus-lg"></i> New Quotation Request
+        </button>
+      </div>
+
+      <div class="iop-card mb-3">
+        <div class="row g-2">
+          <div class="col-md-5">
+            <input type="text" class="form-control" id="searchInput" placeholder="Search by Quotation No., Policy No., Vehicle No., Customer or Mobile">
+          </div>
+          <div class="col-md-3">
+            <select class="form-select" id="statusFilter">
+              <option value="">All Status</option>
+              <option>Pending</option><option>On It</option><option>Ongoing</option>
+              <option>Quotation Sent</option><option>Rejected</option><option>Completed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="iop-card p-0">
+        <div class="table-responsive">
+          <table class="table table-iop mb-0">
+            <thead><tr>
+              <th>Quotation No.</th><th>Customer</th><th>Vehicle No.</th><th>Status</th>
+              <th>Company</th><th>Premium</th><th>Operator</th><th>Updated</th><th></th>
+            </tr></thead>
+            <tbody id="tableBody"><tr><td colspan="9">${''}</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <nav class="mt-3"><ul class="pagination justify-content-center" id="pagination"></ul></nav>
+    </div>
+  </div>
+</div>
+
+<!-- New Quotation Modal -->
+<div class="modal fade" id="newQuotationModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">New Quotation Request</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <form id="quotationForm">
+        <div class="modal-body row g-3">
+          <div class="col-md-6"><label class="form-label small fw-semibold">Customer Name *</label>
+            <input class="form-control" name="customerName" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Mobile Number *</label>
+            <input class="form-control" name="mobileNumber" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Vehicle Number *</label>
+            <input class="form-control" name="vehicleNumber" required></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Insurance Type *</label>
+            <select class="form-select" name="insuranceType" required>
+              <option value="">Select</option>
+              <option>Comprehensive</option><option>Third-Party</option><option>Own Damage</option><option>Renewal</option>
+            </select></div>
+          <div class="col-12"><label class="form-label small fw-semibold">Query / Remarks</label>
+            <textarea class="form-control" name="queryRemarks" rows="2"></textarea></div>
+          <div class="col-12"><label class="form-label small fw-semibold">Additional Notes</label>
+            <textarea class="form-control" name="additionalNotes" rows="2"></textarea></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">RC Upload</label>
+            <input class="form-control" type="file" name="rc" accept=".pdf,.jpg,.jpeg,.png" multiple></div>
+          <div class="col-md-6"><label class="form-label small fw-semibold">Previous Policy Upload</label>
+            <input class="form-control" type="file" name="previousPolicy" accept=".pdf,.jpg,.jpeg,.png" multiple></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitQuotationBtn">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Detail / Preview Modal -->
+<div class="modal fade" id="detailModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Quotation Detail</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="detailBody"><div class="text-center py-4"><div class="spinner-border"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth-guard.js"></script>
+<script src="../js/ui-helpers.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/notifications.js"></script>
+<script src="sales.js"></script>
+</body>
+</html>

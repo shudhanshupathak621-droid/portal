@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/login/index.html"
+  status = 302
+
+# SPA-style fallback is not needed since this is a multi-page static site,
+# but keep 404 pointing somewhere sane.
+[[redirects]]
+  from = "/*"
+  to = "/login/index.html"
+  status = 404
